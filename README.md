@@ -11,12 +11,10 @@ helps most.
 
 ## Screenshots
 
-<p>
-  <img src="docs/screenshots/01-stage-card.png" alt="Stage title card" width="49%">
-  <img src="docs/screenshots/02-options.png" alt="Options menu" width="49%">
-  <img src="docs/screenshots/03-gameplay.png" alt="Gameplay" width="49%">
-  <img src="docs/screenshots/04-mecha-select.png" alt="Mecha select" width="49%">
-</p>
+| | |
+|---|---|
+| ![Stage title card](docs/screenshots/01-stage-card.png) | ![Options menu](docs/screenshots/02-options.png) |
+| ![Gameplay](docs/screenshots/03-gameplay.png) | ![Mecha select](docs/screenshots/04-mecha-select.png) |
 
 ## Translation status
 
