@@ -8,7 +8,8 @@ Formats (all TSV, header first):
   script/en/graphics.tsv  id en class note   "|" breaks a line; class empty = the row's form. An empty en is allowed
                                              only with a note starting "canvas:" (drawn by another row).
   script/en/credits.tsv   n en note          one per script/credits.tsv line; "|" separates the parts the original
-                                             spaces apart (role, names); icons have no en.
+                                             spaces apart (role, names); icons have no en. In the copyright lines a
+                                             part "=" keeps the disc's own piece.
   script/en/fmv.tsv       movie n en note    n is a row of script/fmv/<movie>.tsv or a span "3-5"; " || " splits one
                                              row's time into consecutive subtitles, by length.
   script/en/text.tsv      id en note         full-width, encoded into the row's slot (tools/script_text.py).

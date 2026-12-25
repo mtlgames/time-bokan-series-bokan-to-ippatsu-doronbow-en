@@ -5,16 +5,16 @@ logo.series	CHRPLY/TITLE1B	96	192	136	20	keep	タイムボカンシリーズ	log
 logo.trial	CHRPLY/TITLE1B	176	120	80	64	stamp	体験版	trial-edition stamp; guess unused in retail; rect = the rotated stamp's box
 title.start	CHRPLY/TITLE3	144	185	66	18	menu	スタート
 title.options	CHRPLY/TITLE3	144	206	81	19	menu	オプション
-title.card	CHRPLY/TITLE3	144	229	93	18	menu	メモリーカード
-title.copy_tatsu	CHRPLY/TITLE3	4	225	76	13	menu	©タツノコプロ
-title.copy_banpre	CHRPLY/TITLE3	2	240	110	16	menu	©バンプレ企画 1996	1996 stays; © starts at x 2
+title.card	CHRPLY/TITLE3	144	229	95	18	menu	メモリーカード
+title.copy_tatsu	CHRPLY/TITLE3	13	225	67	13	menu	©タツノコプロ
+title.copy_banpre	CHRPLY/TITLE3	16	245	69	11	menu	©バンプレ企画 1996	the disc's © (x 2) and 1996 (x 86) are kept; rows 240-244 in gfx.CLEARS
 card.save	CHRPLY/TITLE4	120	16	49	18	menu	セーブ	EXIT below is English
 card.load	CHRPLY/TITLE4	120	40	49	18	menu	ロード
 card.access	CHRPLY/TITLE4	0	184	81	18	message	アクセス中	NO/YES above are English
 card.save_ok	CHRPLY/TITLE4	0	208	87	18	message	セーブOK!
 card.load_ok	CHRPLY/TITLE4	0	232	87	18	message	ロードOK!
 card.this_card	CHRPLY/TITLE4	84	144	160	18	message	このメモリーカードは	line 1 of the format prompt
-card.unformatted	CHRPLY/TITLE4	72	165	184	18	message	フォーマットされてません	line 2
+card.unformatted	CHRPLY/TITLE4	72	165	184	19	message	フォーマットされてません	line 2
 card.format_q	CHRPLY/TITLE4	86	184	170	18	message	フォーマットしますか?	line 3; ? runs to x 255
 card.no_space	CHRPLY/TITLE4	96	208	160	18	message	空き容量が足りません
 card.no_data	CHRPLY/TITLE4	112	232	144	18	message	データがありません

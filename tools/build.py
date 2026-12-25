@@ -80,6 +80,8 @@ def build(out=None, identity=False, marker=False, spike=False, movies=True):
             data = whole.pop(name) if name in whole else rebuild(d.read(e.path))
             if mode is None and name == "CHRPLY/SELNAME":
                 data = gfx.stamp_x(data)
+            if mode is None and name == "CHRPLY/TITLE3":
+                data = gfx.shift_sign(data)
             if name in rects:
                 data = (gfx.marked if marker else gfx.typeset)(data, rects.pop(name))
             if mode is None and name == "CHRPLY/TITLE4":

@@ -33,6 +33,7 @@ CLASSES = {
     "banner": ("Bangers-Regular.ttf", 22, True),
     "sfx": ("Bangers-Regular.ttf", 22, True),
     "tag": ("Jersey10-Regular.ttf", 10, True),
+    "copy": ("LiberationSans-Bold.ttf", 9, False),  # title copyright lines: flat white, as the Japanese
     "card": ("Bangers-Regular.ttf", 28, True),
     "sign": ("LiberationSans-Bold.ttf", 12, False),
     "credit": ("Jersey15-Regular.ttf", 15, False),  # flat, as the roll's Japanese glyphs; an outline overfills END_STF0
@@ -141,11 +142,16 @@ def glyphs(text, form):
     if not outline:
         return ink, np.zeros_like(ink)
     ink = np.pad(ink, 1)
+    return ink, ring(ink)
+
+
+def ring(ink):
+    """The 1 px outline around ink, which must not touch the array's edge."""
     halo = np.zeros_like(ink)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
             halo |= np.roll(np.roll(ink, dy, 0), dx, 1)
-    return ink, halo & ~ink
+    return halo & ~ink
 
 
 def row_width(text, form):
@@ -187,7 +193,8 @@ def sampled_inks(px, clut, margin=None):
     return bg, fill, mode(rest) if rest.size else int(fill[0])
 
 
-Inks = namedtuple("Inks", "fill line clear bg shadow", defaults=(True, None, None))  # shadow: 1 px down-right
+# shadow: 1 px down-right; edge: a second 1 px outline around the first
+Inks = namedtuple("Inks", "fill line clear bg shadow edge", defaults=(True, None, None, None))
 
 
 def inpaint(cell, mask):
@@ -226,6 +233,9 @@ def typeset(data, rows):
         if sh is not None:
             ink, halo = np.pad(ink, ((0, 1), (0, 1))), np.pad(halo, ((0, 1), (0, 1)))
             shadow = np.roll(np.roll(ink | halo, 1, 0), 1, 1) & ~ink & ~halo
+        edge = forced[0].edge if forced else None
+        if edge is not None:
+            ink, halo = np.pad(ink, 1), np.pad(halo, 1)
         gh, gw = ink.shape
         if gw > w or gh > h:
             raise ValueError(f"{text!r} is {gw}x{gh} in class {form}, rect is {w}x{h}")
@@ -271,6 +281,8 @@ def typeset(data, rows):
         box = cell[oy:oy + gh, ox:ox + gw]
         if sh is not None:
             box[shadow] = sh
+        if edge is not None:
+            box[ring(ink | halo)] = edge
         box[halo] = line
         box[ink] = np.broadcast_to(fill[oy:oy + gh, None], ink.shape)[ink]
     return tim.with_pixels(t, data, px.reshape(-1).tolist())
@@ -306,22 +318,24 @@ CANVAS_PIECES = ((32, 0, 64, 40, 0), (40, 40, 64, 40, 64))  # TIM x, y, w, h, ca
 # row id: Inks, for rows whose sampled inks fail, read on row_sheet.py crops. Title and card menus: the Japanese blue
 # gradient with the white outline (sampling took the dark green shadow); options: white on black (sampling alternated).
 MENU_BLUE = (2, 3, 4, 5, 6)  # TITLE3/TITLE4 cyan to blue
-# rows the Japanese starts on one column (title menu at x 144, card menu at x 120 with EXIT), so left, not centred
-LEFT = {"title.start", "title.options", "title.card", "card.save", "card.load", "st5.sign_edge"}
-ROW_INKS = {**{f"title.{k}": Inks(MENU_BLUE, 10) for k in ("start", "options", "card")},
-            "card.save": Inks(MENU_BLUE, 15), "card.load": Inks(MENU_BLUE, 15),
+# rows the Japanese starts on one column (title menu at x 144, card menu at x 120 with EXIT), so left, not centred;
+# copy_banpre: clear of the kept 1996 on its right
+LEFT = {"title.copy_banpre", "title.start", "title.options", "title.card", "card.save", "card.load", "st5.sign_edge"}
+ROW_INKS = {**{f"title.{k}": Inks(MENU_BLUE, 14, edge=10) for k in ("start", "options", "card")},  # navy, then white
+            "card.save": Inks(MENU_BLUE, 14, edge=15), "card.load": Inks(MENU_BLUE, 14, edge=15),
             **{f"opt.{k}": Inks(15, 1) for k in ("level1", "level2", "level3", "level4", "credit", "sound", "keys",
                                                  "shot", "bomb")},
             "st5.stop": Inks(15, 10, bg="above"), "sel.repair": Inks(15, 1, False),
-            # ship select: each name's light ink on the white outline, as the Japanese (sampling striped them)
-            **{f"ship.{k}": Inks(i, 15) for k, i in (("syareko", 14), ("andoro", 4), ("rakuda", 10), ("sya_bagi", 8),
+            # ship select: each name's light ink, dark purple outline, white edge, as the Japanese (sampling striped them)
+            **{f"ship.{k}": Inks(i, 1, edge=15) for k, i in (("syareko", 14), ("andoro", 4), ("rakuda", 10), ("sya_bagi", 8),
                                                     ("denden", 6), ("doron", 14), ("boya", 6), ("tonzr", 8),
                                                     ("gaikotu", 12))},
-            "sel.gameover": Inks(14, 15, bg=("glyph", (14,), (15,))), "sel.join_ok": Inks(6, 15),  # gameover: keep its bubble art
+            "sel.gameover": Inks(14, 15, bg=("glyph", (14,), (15,))),  # keep its bubble art
+            "sel.join_ok": Inks(6, 11, edge=15),  # yellow, orange outline, white edge, as the Japanese
             # banner tiles: erase the white glyphs and their shadow, keep the plates
             **{f"sel.banner{i}": Inks(15, 13, bg=(10, 14, 15)) for i in range(1, 5)},
-            # card messages: short ones blue on white as the menu, sentences white on dark blue
-            **{f"card.{k}": Inks(MENU_BLUE, 15) for k in ("access", "save_ok", "load_ok")},
+            # card messages: short ones as the menu, sentences white on dark blue
+            **{f"card.{k}": Inks(MENU_BLUE, 14, edge=15) for k in ("access", "save_ok", "load_ok")},
             **{f"card.{k}": Inks(15, 14) for k in ("this_card", "unformatted", "format_q", "no_space", "no_data",
                                                   "p_broken", "p_temasu", "p_save", "p_load", "p_failed")},
             # sound test voice captions: solid yellow (sampling took the shadow on some rows, so the letters striped)
@@ -339,7 +353,8 @@ ROW_INKS = {**{f"title.{k}": Inks(MENU_BLUE, 10) for k in ("start", "options", "
 SONG_INKS = Inks(15, 1, bg="row", shadow=1)  # white with a dark drop shadow, as the Japanese, on each row's plate
 # row id: ((x, y, w, h, background index), ..) cleared beside the row, for glyph pieces an art piece keeps its rect from
 # reaching: the tail of スコア's ス sits under the ranking skull (x 108-125, y 96-110).
-CLEARS = {"rnk.score": ((118, 112, 8, 14, 0),)}
+# title.copy_banpre: the kanji's top rows; its rect starts lower, so the letters stand on the line of the kept 1996.
+CLEARS = {"rnk.score": ((118, 112, 8, 14, 0),), "title.copy_banpre": ((16, 240, 69, 5, 0),)}
 
 
 def stamp_x(data):
@@ -357,6 +372,18 @@ def stamp_x(data):
         drawn[13 + k:23 + k] = px[top, 13:23]
         drawn[33 - k:43 - k] = px[top, 33:43]
         px[row, x:x + w] = px[471 - row, x:x + w] = drawn[x:x + w]
+    return tim.with_pixels(t, data, px.reshape(-1).tolist())
+
+
+SIGN = (0, 226, 16, 12)  # TITLE3: the © of タツノコプロ (x 4-15) and the room left of it
+
+
+def shift_sign(data):
+    """TITLE3 with that © moved to x 0, so "Tatsunoko Pro" fits between it and the quad's right edge (x 79)."""
+    t = tim.parse(data)
+    px = tim_px(t, data)
+    x, y, w, h = SIGN
+    px[y:y + h, x:x + w] = np.hstack([px[y:y + h, x + 4:x + w], np.zeros((h, 4), px.dtype)])
     return tim.with_pixels(t, data, px.reshape(-1).tolist())
 
 
@@ -408,6 +435,8 @@ def english_items():
         gh, gw = glyphs(e["en"], form)[0].shape
         if inks and inks.shadow is not None:
             gh, gw = gh + 1, gw + 1
+        if inks and inks.edge is not None:
+            gh, gw = gh + 2, gw + 2
         others = [grown.get(o.id, (o.x, o.y, o.w, o.h)) for o in by_id.values()
                   if o.file == r.file and o.id != r.id and o.form != "keep"]
         if gw > rect[2] or gh > rect[3]:

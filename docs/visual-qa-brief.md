@@ -31,6 +31,8 @@ Standing non-bugs, `ok`:
 - stage tours (god mode) show sprites and HUD only; enemies and bullets overlapping text are gameplay;
 - movies are re-encoded under the subtitles, so frames are slightly softer than the original: an issue only if
   blocks are plainly visible;
+- `hud.pochitto` ("Annnd...|click!") and `hud.pick_mecha` ("Pick a mecha") in `rows_unshown_sheet`: no scene draws
+  them, and the owner accepted them as they are, since they match the original's layout and inks (decision D17);
 - anything identical in the original's sheet.
 
 ## Verdicts

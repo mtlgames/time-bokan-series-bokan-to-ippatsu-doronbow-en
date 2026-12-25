@@ -45,7 +45,7 @@ def main(out_dir):
     src = tl_check.table(ROOT / "script" / "credits.tsv")
     text = tl_check.table(tl_check.EN / "text.tsv")
     files["credits"] = [ln for s, r in zip(src, tl_check.table(tl_check.EN / "credits.tsv")) if s["kind"] != "icon"
-                        for ln in (f">> {s['n']} | {s['kind']} | {s['jp']}", r["en"].replace("|", " / "), "")]
+                        for ln in (f">> {s['n']} | {s['kind']} | {s['jp']}", r["en"].replace("=", "(original art kept)").replace("|", " / "), "")]
     files["credits"] += [ln for r in text for ln in (f">> {r['id']} | memory card title", r["en"], "")]
     boss = {r["id"]: r["en"] for r in tl_check.table(tl_check.EN / "boss.tsv")}
     files["boss"] = [ln for r in tl_check.table(ROOT / "script" / "boss.tsv")

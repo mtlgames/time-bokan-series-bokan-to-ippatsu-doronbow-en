@@ -32,8 +32,9 @@ RING = 6  # px around a rect searched for leftover ink
 # Pixels of a row's fill index beside its rect that are art, read zoomed on row_sheet.py crops (2026-11-14): title panel
 # frame, the ranking skull, the voice list's side marks, the steel of the STOP sign, the song plates' bevel and bolts
 # (song.13's plate has fewer). Exact counts, so a new leftover glyph piece in one of these rows still fails.
-ART_NEAR_RECT = {"title.start": 78, "title.card": 894, "rnk.ranking": 62, "rnk.score": 63,
+ART_NEAR_RECT = {"title.start": 78, "title.card": 107, "rnk.ranking": 62, "rnk.score": 63,
                  "st5.stop": 707,
+                 "title.copy_tatsu": 6, "title.copy_banpre": 32,  # the disc's © and the 1 of its 1996, kept on purpose
                  # read zoomed on row_sheet crops (phase 8): panel bars, plate frames and bubbles, no glyph pieces
                  "card.p_broken": 41, "card.p_save": 17, "card.p_load": 54, "card.p_failed": 147,
                  "sel.banner1": 30, "sel.banner2": 68, "sel.banner3": 68, "sel.banner4": 30,  # plate rims (phase 9)
@@ -52,6 +53,7 @@ def allowed_rects():
     by_id = {r.id: r for r in gfx_script.rows()}
     out.setdefault("CHRPLY/TITLE4", []).extend([(u, v, w, h) for u, v, w, h, _ in gfx.CANVAS_PIECES]
                                                + [(by_id[i].x, by_id[i].y, by_id[i].w, by_id[i].h) for i in gfx.CANVAS_ROWS])
+    out["CHRPLY/TITLE3"].append(gfx.SIGN)
     return out
 
 

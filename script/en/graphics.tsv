@@ -3,8 +3,8 @@ logo.trial	TRIAL		体験版 stamp; never drawn in retail (guess)
 title.start	Start
 title.options	Options
 title.card	Memory Card
-title.copy_tatsu	(C) Tatsunoko Pro	tag	copyright line; (C) for the sign, plain ASCII
-title.copy_banpre	(C) Banpre Kikaku 1996	tag	Banpresto's planning label, as romanized on its own games
+title.copy_tatsu	Tatsunoko Pro	copy	copyright line after the disc's own © (gfx.shift_sign)
+title.copy_banpre	Banpre Kikaku	copy	Banpresto's planning label, as romanized on its own games; between the disc's own © and 1996
 card.save	Save
 card.load	Load
 card.access	Accessing

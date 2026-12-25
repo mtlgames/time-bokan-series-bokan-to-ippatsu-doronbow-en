@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import budgets
+import credits
 import fmv_burn
 import gfx
 import gfx_script
@@ -69,6 +70,20 @@ def test_forced_inks_clear_gradient_and_patch_from_above():
     b = px(gfx.typeset(data, [((2, 8, 40, 8), "Ok", "tag", "c", gfx.Inks(15, 1, True, "above"))]))
     keep = ~np.isin(b[8:16, 2:42], (1, 15))
     assert (b[8:16, 2:42][keep] == a[0:8, 2:42][keep]).all() and (b[:8] == a[:8]).all()
+    cell = px(gfx.typeset(data, [((2, 0, 40, 16), "Ok", "tag", "c", gfx.Inks(15, 1, bg=0, edge=9))]))[:, 2:42]
+    assert (cell[gfx.ring(np.isin(cell, (1, 15)))] == 9).all() and (cell == 9).any()  # the edge closes round the outline
+
+
+def test_copyright_lines_keep_the_discs_year():
+    if not (ROOT / "work/x/BOKAN.EXE").exists():
+        pytest.skip("needs the extracted disc")
+    exe = (ROOT / "work/x/BOKAN.EXE").read_bytes()
+    log = []
+    credits.english(exe, {f: next((ROOT / "work/x/CHRPLY2").glob(f.split("/")[1] + "*")).read_bytes()
+                          for f in credits.SHEETS}, log)
+    moved = {off for off, *_ in log}
+    es = credits.pages(exe)[24][1]
+    assert sum(e.off in moved for e in es) == 2  # the two Japanese names; every (C), 1996, BANPRESTO and the mark stay
 
 
 def test_inpaint_takes_neighbours_and_keeps_the_rest():

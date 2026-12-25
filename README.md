@@ -25,6 +25,7 @@ helps most.
 | Movie dialogue | English subtitles burned into all 6 movies; voices stay Japanese |
 | Title and options menus, memory card messages | Translated |
 | Ship select, stage cards, banners, HUD, signs | Translated |
+| Heroes' lines at each boss | Translated |
 | Sound test (song titles, voice captions) | Translated |
 | Credits roll | Translated |
 | Memory card save name | Full-width English (BOKAN! DORONBOW) |

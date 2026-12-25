@@ -149,6 +149,7 @@ def table_lines(path=ROOT / "script" / "credits.tsv"):
 
 
 ROOM = 276  # page x + 32 = screen x (staff dumps); keep 12 px at the right, as the movies
+COPY_CLASS, COPY_FOOT = "sign", 15  # copyright names: gfx class, and the row under the feet of the disc's 1996
 LINE_GAP = 8  # px kept between two lines at one y of a page
 SHEET_OF_PAGE = ["CHRPLY2/END_STF0"] * 15 + ["CHRPLY2/END_STF1"] * 10  # pages 0-14, 15-24 (docs/re/credits.md)
 
@@ -232,6 +233,19 @@ def english(exe, sheet_data, log=None):
         old = np.concatenate([px[f][e.v:e.v + e.h, e.u:e.u + e.w].ravel() for e in g])
         vals, cnt = np.unique(old[old != 0], return_counts=True)
         fill = int(vals[cnt.argmax()])
+        if kind == "copy":  # one part per entry, each at its entry's x; "=" keeps the disc's piece and its entry
+            for e, text in zip(g, en[n].split("|"), strict=True):
+                if text == "=":
+                    keep[f].append((e.u, e.v, e.w, e.h))
+                    continue
+                s = np.dstack(outline(gfx.glyphs(text, COPY_CLASS)[0], 0))
+                if s.shape[1] > e.w:
+                    raise ValueError(f"credit {n}: {text!r} is {s.shape[1]} px, piece {e.w}")
+                caps = gfx.glyphs("B", COPY_CLASS)[0].shape[0]
+                key = (f, s.tobytes(), s.shape[1], fill, 0)
+                strips[key] = (s, fill, 0)
+                placed.append([pi, [e], n, e.x, e.w, [(key, 0, e.y + COPY_FOOT - caps - 1)]])
+            continue
         parts = [ink(p.strip()) for p in en[n].split("|")]
         # role and heading glyphs are bright (15) with a dark outline (11) in the page's CLUT row; names flat white (1)
         lined = len(parts) if kind in ("role", "head") else 1 if kind == "role+name" else 0
@@ -246,12 +260,10 @@ def english(exe, sheet_data, log=None):
         gap = tl_check.CREDIT_GAP
         if len(parts) > 1 and inked + gap * (len(parts) - 1) > ROOM:  # page x can't go below 0 (u8)
             gap = max(8, (ROOM - inked) // (len(parts) - 1))
-        # a copyright line split as its entries keeps their x (the Tatsunoko mark sits between (C) and the name)
-        offs = [e.x - g[0].x for e in g] if kind == "copy" and len(parts) == len(g) else [0] * len(parts)
         pos, dx = [], 0
-        for (p, _), o in zip(parts, offs):
-            pos.append(max(dx, o))
-            dx = pos[-1] + p.shape[1] + gap
+        for p, _ in parts:
+            pos.append(dx)
+            dx += p.shape[1] + gap
         width = dx - gap
         x0, x1 = g[0].x, g[-1].x + g[-1].w
         x = (x0 + x1 - width) // 2 if kind == "head" or pi in (0, 15) else x0

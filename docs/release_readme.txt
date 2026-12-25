@@ -59,7 +59,7 @@ KNOWN ISSUES
   pieces) and may be unused. They are translated anyway.
 - The stage 6 and 7 cards say "IPPATUMAN": that is the game's own English, left as it is.
 
-Tested on PCSX-Redux 30282.20261104.5 only, by scripted warps to every scene rather than a full playthrough. Not tested
+Tested on PCSX-Redux 33467.20261203.6 only, by scripted warps to every scene rather than a full playthrough. Not tested
 on real hardware or other emulators. Please report bugs:
 https://github.com/minhnhattonthat/time-bokan-series-bokan-to-ippatsu-doronbow-en/issues
 
