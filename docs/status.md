@@ -2,10 +2,13 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **v1.1 QA fixes (D17), on the same branch:** a leftover shadow row under "This memory card is not formatted"; the title
+- **v1.1 (2026-12-26):** issue 1 plus the QA fixes below, Track 01 SHA-1 `13268c881d90a62d177db54c1acd3b0b19cb21cf`.
+  Full QA on that build with PCSX-Redux qa-3 (33467.20261203.6): 111 visual sheets and 4 story chapters ok, 105/128 rows
+  drawn, the rest waived as before. Not tested: pcsx_rearmed, real hardware, 2-player boss fights.
+- **v1.1 QA fixes (D17):** `voice.12` reworded; a leftover shadow row under "This memory card is not formatted"; the title
   and credits copyright lines (the disc's own ©, 1996 and BANPRESTO kept, `credits.COPY_CLASS`, `gfx.shift_sign`);
   a second outline (`gfx.Inks.edge`) on JOIN IN!, every ship name, the title and card menus and their short messages.
-- **Issue 1 (Japanese lines at every boss), fixed on branch `fix/issue-1-boss-dialogue`:** 8 lines typed
+- **Issue 1 (Japanese lines at every boss), fixed in v1.1:** 8 lines typed
   in the BIOS font from scripts in `BOKAN.EXE` (`docs/re/text.md`, Boss cut-in lines); English in `script/en/boss.tsv`,
   written by `tools/boss_lines.py`. All 8 seen in natural play, before and after: scenes `boss1`-`boss7`,
   `work/qa/issue1_before` (v1.0) and `issue1_after`. `tools/pairs.py` now also writes a `boss` chapter. The QA

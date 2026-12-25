@@ -11,7 +11,8 @@ run while a line is unticked.
 - [x] Credit readings with no source: 35 斎藤直征 (Naoyuki), 42 スタジオ・キリー (Studio Kiri), 45 山本公 (Ko),
   78 錦織有亭 (Yutei). 85 大山誉展 comes from desu-yo's MobyGames reading. waived: no source found; README known issues.
 - [x] Credit 19 演出 "Episode Director" (codex: "Direction"); waived: kept to match desu-yo's roll.
-- [x] `voice.12` 今週のやまばぁ now "Weekly climax!" (codex round 2; 91 of 112 px), restoring "this week's".
+- [x] `voice.12` 今週のやまばぁ now "Weekly climax!" (codex round 2; 91 of 112 px), restoring "this week's". v1.1:
+  "This week's thrill!" (110 px; the story pass found the old line label-like, and "This week's climax!" needs 121).
 - [x] `voice.03` 爆弾用意 "Bombs up!" reads oddly (codex); waived: "Bombs ready!" (86 px) and "Ready the bombs!" are
   over the 72 px quad, and "Bombs up!" keeps the meaning (D4: no abbreviation).
 - [x] Song titles are our own English (no official ones); `song.17` Zorozoro and `song.18` Patoru! de SHOW keep
