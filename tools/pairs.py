@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import boss_lines
 import fmv_burn
 import gfx_script
 import tl_check
@@ -46,6 +47,10 @@ def main(out_dir):
     files["credits"] = [ln for s, r in zip(src, tl_check.table(tl_check.EN / "credits.tsv")) if s["kind"] != "icon"
                         for ln in (f">> {s['n']} | {s['kind']} | {s['jp']}", r["en"].replace("|", " / "), "")]
     files["credits"] += [ln for r in text for ln in (f">> {r['id']} | memory card title", r["en"], "")]
+    boss = {r["id"]: r["en"] for r in tl_check.table(tl_check.EN / "boss.tsv")}
+    files["boss"] = [ln for r in tl_check.table(ROOT / "script" / "boss.tsv")
+                     for ln in (f">> {r['id']} | hero | {boss_lines.plain(r['jp']).replace('|', '')}",
+                                boss_lines.plain(boss[r["id"]]).replace("|", " / "), "")]
     for name, lines in files.items():
         (out_dir / f"{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(len(files), "chapters in", out_dir)

@@ -41,6 +41,7 @@ Title and options menus      Translated
 Memory card messages         Translated; the save's name in the card manager reads BOKAN! DORONBOW
 Ship select, stage cards     Translated
 Banners, HUD, signs          Translated
+Heroes' lines at each boss   Translated
 Sound test                   Song titles and voice captions translated
 Credits                      Translated
 Title logo                   Left in Japanese, as no official English logo is known

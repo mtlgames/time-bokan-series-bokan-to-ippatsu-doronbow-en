@@ -2,6 +2,12 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
+- **Issue 1 (Japanese lines at every boss), fixed on branch `fix/issue-1-boss-dialogue`, not released:** 8 lines typed
+  in the BIOS font from scripts in `BOKAN.EXE` (`docs/re/text.md`, Boss cut-in lines); English in `script/en/boss.tsv`,
+  written by `tools/boss_lines.py`. All 8 seen in natural play, before and after: scenes `boss1`-`boss7`,
+  `work/qa/issue1_before` (v1.0) and `issue1_after`. Build Track 01
+  SHA-1 `13a5a276023aae13372a291b6d08662c2e42e65e`; it differs from v1.0 in 5 sectors of `BOKAN.EXE` only. Next: the owner decides on a v1.1. The old QA manifests are gone
+  from `work/qa` (cleaned), so `tools/release.py` needs them rebuilt; `tools/pairs.py` now also writes a `boss` chapter.
 - **Phase:** 9. v1.0 published on GitHub releases (2026-11-14), Track 01 SHA-1 `89ca1c48aa58726217b5f9ec87db914551b33d02`:
   the build below plus FMV subtitles 0.3 s later (D16). QA tour not re-run for that change: owner-approved
   `qa_gate.py waive` (only movie timing moved). Nothing else is open.

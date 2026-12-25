@@ -11,7 +11,8 @@ Formats (all TSV, header first):
                                              spaces apart (role, names); icons have no en.
   script/en/fmv.tsv       movie n en note    n is a row of script/fmv/<movie>.tsv or a span "3-5"; " || " splits one
                                              row's time into consecutive subtitles, by length.
-  script/en/text.tsv      id en note         full-width, encoded into the row's slot (tools/script_text.py)."""
+  script/en/text.tsv      id en note         full-width, encoded into the row's slot (tools/script_text.py).
+  script/en/boss.tsv      id en note         boss cut-in lines: "|" breaks the line, "{4}" sets the ink (boss_lines.py)."""
 import csv
 import re
 import sys
@@ -21,6 +22,7 @@ from PIL import ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import boss_lines
 import fmv_burn
 import gfx
 import gfx_script
@@ -231,6 +233,18 @@ def check_text_rows(errors):
             errors.append(f"text {r['id']}: Japanese left: {r['en']!r}")
 
 
+def check_boss(terms, errors):
+    src = {r["id"]: r["jp"] for r in table(ROOT / "script" / "boss.tsv")}
+    en = {r["id"]: r["en"] for r in table(EN / "boss.tsv")}
+    if set(en) != set(src):
+        errors.append("boss: ids differ from script/boss.tsv")
+    for rid in src.keys() & en.keys():
+        text = boss_lines.plain(en[rid])
+        check_text(rid, text, terms, errors)
+        check_term(rid, boss_lines.plain(src[rid]).replace("|", ""), text, terms, errors)
+        errors += [f"{rid}: {e}" for e in boss_lines.fit_errors(en[rid])]
+
+
 def run():
     errors, warnings = [], []
     terms = glossary()
@@ -238,6 +252,7 @@ def run():
     check_credits(terms, errors)
     check_fmv(terms, errors, warnings)
     check_text_rows(errors)
+    check_boss(terms, errors)
     return errors, warnings
 
 

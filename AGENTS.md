@@ -19,8 +19,8 @@ Reference project: `../time-bokan-series-bokan-desu-yo-en` (sequel, finished; sa
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
-- Original disc: `rom/` (gitignored; 22 .bin tracks plus .cue, SHA-1s in `rom.sha1`). Only Track 01 changes. Emulator: this repo's own PCSX-Redux in `tools/pcsx/` (version.json: 30282.20261104.5; gitignored). BIOS: `tools/bios/scph5500.bin`. Savestates: `work/states/`.
-- Text: no text encoding exists except the memory card title; every string is a TIM region or spoken FMV audio. RE notes: `docs/re/README.md`. Glossary: `glossary.md`. Fonts and their licences: `docs/fonts.md`.
+- Original disc: `rom/` (gitignored; 22 .bin tracks plus .cue, SHA-1s in `rom.sha1`). Only Track 01 changes. Emulator: this repo's own PCSX-Redux in `tools/pcsx/` (v1.0 QA: 30282.20261104.5; issue 1: qa-3, 33467.20261203.6; gitignored). BIOS: `tools/bios/scph5500.bin`. Savestates: `work/states/`.
+- Text: the only encoded text is the memory card title and the 8 boss cut-in lines (`script/boss.tsv`, `tools/boss_lines.py`, scenes `boss<n>`); every other string is a TIM region or spoken FMV audio. RE notes: `docs/re/README.md`. Glossary: `glossary.md`. Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

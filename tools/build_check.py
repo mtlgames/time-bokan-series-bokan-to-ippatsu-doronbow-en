@@ -3,7 +3,9 @@
 usage: build_check.py [BUILD_DIR]     default build/; exit 1 on any finding
 Fails on a changed sector outside the allowed files, a changed TIM header or CLUT, a TIM pixel changed outside its rows'
 rects, original text ink left beside a rect, a movie sector changed in anything but its video data or badly sealed, or
-a BOKAN.EXE byte changed outside the staff roll page table and the card title (romdiff.check). Ported from desu-yo."""
+a BOKAN.EXE byte changed outside the staff roll page table, the card title and the boss lines (romdiff.check), or
+Japanese left in a program file. Ported from desu-yo."""
+import re
 import struct
 import sys
 from pathlib import Path
@@ -12,6 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import boss_lines
 import build
 import credits
 import disc
@@ -20,9 +23,11 @@ import gfx_script
 import mdec
 import romdiff
 import script_text
+import sjis_scan
 import tim
 import tl_check
 
+PROGRAMS = re.compile(r"/(SLPS_006\.09|BOKAN\.EXE|BOKAN[1-7]\.BIN|MOVIE1\.BIN)")
 RING = 6  # px around a rect searched for leftover ink
 # Pixels of a row's fill index beside its rect that are art, read zoomed on row_sheet.py crops (2026-11-14): title panel
 # frame, the ranking skull, the voice list's side marks, the steel of the STOP sign, the song plates' bevel and bolts
@@ -54,7 +59,15 @@ def exe_ranges():
     ok = set(range(*credits.PAGES))
     for r in script_text.rows():
         ok |= set(range(r.offset, r.offset + r.size))
+    for a, b in boss_lines.ranges():
+        ok |= set(range(a, b))
     return ok
+
+
+def program_japanese(d):
+    """Shift-JIS left in the program files, one character per script record included (sjis_scan.strided)."""
+    return [f"{p} 0x{off:06X}: Japanese left: {t}" for p in d.files if PROGRAMS.fullmatch(p)
+            for off, t in sjis_scan.strided(d.read(p))]
 
 
 def near_box(budget, rect):
@@ -108,7 +121,7 @@ def movie_sector(lba, old, new):
 def check(build_dir):
     """(findings, one-line summary)."""
     a, b = disc.Disc(str(ROOT / "rom" / build.TRACK1)), disc.Disc(str(Path(build_dir) / build.TRACK1))
-    errs = []
+    errs = program_japanese(b)
     rects = allowed_rects()
     allowed = set(rects) | set(credits.SHEETS) | {build.EXE}
     x = np.memmap(str(ROOT / "rom" / build.TRACK1), dtype=np.uint8, mode="r")
@@ -148,7 +161,7 @@ def check(build_dir):
             log = []  # the build's EXE writes, redone on the dump: original bytes, overlaps, a byte nobody wrote
             build.english_files(a, log)
             ok = exe_ranges()
-            errs += [f"{build.EXE}: 0x{o:06X} {by} outside the page table and card title" for o, b0, _, by in log
+            errs += [f"{build.EXE}: 0x{o:06X} {by} outside the page table, card title and boss lines" for o, b0, _, by in log
                      if not ok.issuperset(range(o, o + len(b0)))]
             errs += [f"{build.EXE}: {e}" for e in romdiff.check(old, new, set(), log)[0]]
             continue

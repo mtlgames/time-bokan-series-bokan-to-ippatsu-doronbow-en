@@ -16,7 +16,7 @@ EXE = ROOT / "work" / "x" / "BOKAN.EXE"
 
 def test_scene_families():
     names = warp_all.scene_names()
-    for fam in ("card", "stage", "clear", "select", "tour"):
+    for fam in ("card", "stage", "clear", "select", "tour", "boss"):
         assert [f"{fam}{n}" for n in range(1, 8)] == [x for x in names if re.fullmatch(fam + r"\d", x)]
     assert {"title", "menu", "options", "optvals", "sound", "memcard", "gameover", "movie01", "continue",
             "join2p"} <= set(names)

@@ -45,6 +45,13 @@ Official spellings from Tatsunoko's English site (checked for desu-yo, 2026-11-0
 | イタダキマン | Itadakiman | | | |
 | タイムボカン | Time Bokan | | | |
 | ヤッターキング | Yatter King | | | |
+| ヤッターワン | Yatterwan | | as desu-yo | Yatter-Wan |
+| メカの素 | Mecha Mix | | what Yatterwan eats to launch its little mecha | |
+| ゼンダライオン | Zenderlion | | after Zenderman | Zendalion |
+| キンタ | Kinta | | Rescueman's mecha | |
+| 大馬神 | Daibajin | | だいばじん; romanized as Daikyojin | Daibashin |
+| 弾丸ヘッド | Dangan Head | | Ippatsuman's mecha | |
+| タイム母艦 | Time Mothership | | pun on Time Bokan | |
 | 大巨神 | Daikyojin | | | |
 | メカ | Mecha | | | Mech |
 | デンデンメカ | Denden Mecha | | | |

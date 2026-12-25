@@ -28,7 +28,8 @@ def rebuild(data):
 
 def english_files(d, log=None):
     """{file name: new bytes} of the files whose English isn't per TIM row: BOKAN.EXE (staff roll page table, card
-    title) and the two staff roll glyph sheets. log: a list that gets the EXE's romdiff writes."""
+    title, boss lines) and the two staff roll glyph sheets. log: a list that gets the EXE's romdiff writes."""
+    import boss_lines
     import credits
     import script_text
     import tl_check
@@ -42,6 +43,11 @@ def english_files(d, log=None):
         if log is not None:
             log.append((r.offset, bytes(exe[r.offset:r.offset + r.size]), new, r.id))
         exe[r.offset:r.offset + r.size] = new
+    assert boss_lines.decode(exe) == [r["jp"] for r in boss_lines.table(ROOT / "script" / "boss.tsv")]
+    for off, new in boss_lines.english(bytes(exe), boss_lines.build_lines()):
+        if log is not None:
+            log.append((off, bytes(exe[off:off + len(new)]), new, "boss lines"))
+        exe[off:off + len(new)] = new
     return {EXE: bytes(exe), **sheets}
 
 

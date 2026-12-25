@@ -302,6 +302,33 @@ for n = 1, 7 do S["tour" .. n] = function()
   for j = 1, 6 do W.frames(300); W.shot(string.format("boss%d", j)) end
   W.done()
 end end
+-- Boss lines (docs/re/text.md): play as tour does until the cut-in's typed line starts, then a shot every 15 frames
+-- until its script ends. The tours' 300-frame step can miss it. Stage 6 has two bosses, each with a line.
+local LINE_PTR, LINE_END = 0x0CBFCC, 0x0CBFC4  -- u32 script pointer; u16 0x10 once the script has ended
+local function boss_line(line)
+  local p = W.r32(LINE_PTR)
+  W.wait(function() return W.r32(LINE_PTR) ~= p end, "boss line " .. line, 36000)
+  local i = 0
+  while W.r16(LINE_END) ~= 0x10 do
+    i = i + 1
+    W.shot(string.format("line%d_%02d", line, i))
+    W.frames(15)
+    assert(i < 60, "boss line never ended")
+  end
+  W.frames(120)
+end
+for n = 1, 7 do S["boss" .. n] = function()
+  to_stage(n)
+  GOD = 1
+  if n == 2 or n == 6 then  -- their mid-bosses dodge a parked ship: sweep
+    for _ = 1, 400 do L.press("circle+left", 40); L.press("circle+right", 80); L.press("circle+left", 40) end
+  else
+    L.press("circle", 60000)
+  end
+  for _, line in ipairs(({ [6] = { 5, 6 }, [7] = { 7 } })[n] or { n - 1 }) do boss_line(line) end
+  W.done()
+end end
+
 -- Ship select for stage n, entered the way the game does: clear stage n-1.
 for n = 1, 7 do S["select" .. n] = function()
   if n == 1 then to_select() else to_stage(n - 1); clear(n - 1) end

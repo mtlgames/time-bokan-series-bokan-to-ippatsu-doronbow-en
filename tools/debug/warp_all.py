@@ -21,7 +21,7 @@ DEFAULT_ROM = os.path.join(ROOT, "rom", "Time Bokan Series - Bokan to Ippatsu! D
 SCENES = os.path.join(ROOT, "tools", "debug", "scenes.lua")
 WARP = os.path.join(ROOT, "tools", "debug", "warp.lua")
 LONG = {"clear7": 40000, "staff": 30000, "ending": 40000, "gameover": 30000, "ranking": 30000, "demo": 20000,
-        **{f"tour{n}": 45000 for n in range(1, 8)}}
+        **{f"{fam}{n}": 45000 for fam in ("tour", "boss") for n in range(1, 8)}}
 NO_SMOKE = {"movie06", "logo"}  # fades to black or white by design; the scene's own checks prove it
 # Per-scene memory card (tools/mcd.py kind, written to work/saves/) and extra Lua vars (warp.lua's P2, NOCARD)
 CARDS = {"memcard": "blank", "memcard_load": "blank", "memcard_loadok": "blank", "memcard_full": "full",
